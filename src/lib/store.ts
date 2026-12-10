@@ -186,6 +186,7 @@ export const seedSettings: Settings = {
 
 import { createServerFn } from "@tanstack/react-start";
 import projectDbJson from "@/data/db.json";
+import { supabase } from "@/lib/supabase";
 
 export const seed: DB = projectDbJson as DB;
 
@@ -230,6 +231,27 @@ export function initStore() {
     state = { ...seed };
   }
   emit();
+
+  if (supabase) {
+    supabase
+      .from("pos_store")
+      .select("data")
+      .eq("id", "main")
+      .maybeSingle()
+      .then(({ data, error }) => {
+        if (error || !data?.data) return;
+        const remote = data.data as Partial<DB>;
+        state = {
+          ...seed,
+          ...remote,
+          settings: { ...seed.settings, ...(remote.settings || {}) },
+        };
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+        } catch { /* ignore */ }
+        emit();
+      });
+  }
 }
 
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -245,6 +267,13 @@ export function update(fn: (db: DB) => DB) {
     try {
       await saveDbToJsonFile({ data: state });
     } catch { /* ignore in pure browser */ }
+    if (supabase) {
+      try {
+        await supabase
+          .from("pos_store")
+          .upsert({ id: "main", data: state, updated_at: new Date().toISOString() });
+      } catch { /* ignore */ }
+    }
     saveStatus = "saved";
     emit();
   }, 400);
@@ -256,6 +285,27 @@ export function reloadFromProjectJson() {
   } catch { /* ignore */ }
   state = JSON.parse(JSON.stringify(projectDbJson)) as DB;
   emit();
+
+  if (supabase) {
+    supabase
+      .from("pos_store")
+      .select("data")
+      .eq("id", "main")
+      .maybeSingle()
+      .then(({ data, error }) => {
+        if (error || !data?.data) return;
+        const remote = data.data as Partial<DB>;
+        state = {
+          ...seed,
+          ...remote,
+          settings: { ...seed.settings, ...(remote.settings || {}) },
+        };
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+        } catch { /* ignore */ }
+        emit();
+      });
+  }
 }
 
 export function resetData() {
