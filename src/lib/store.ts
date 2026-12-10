@@ -20,7 +20,7 @@ export type Settings = {
   defaultTax: number; taxInclusive: boolean; theme: "light" | "dark";
 };
 export type Movement = { id: string; productId: string; qty: number; reason: string; date: string };
-export type DB = { products: Product[]; customers: Customer[]; sales: Sale[]; settings: Settings; movements: Movement[] };
+export type DB = { products: Product[]; customers: Customer[]; sales: Sale[]; settings: Settings; movements: Movement[]; redeemedRewards?: Record<string, number> };
 
 export const uid = () => Math.random().toString(36).slice(2, 10);
 export const genBarcode = () => "89" + Array.from({ length: 10 }, () => Math.floor(Math.random() * 10)).join("");

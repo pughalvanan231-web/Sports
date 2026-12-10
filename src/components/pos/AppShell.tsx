@@ -5,6 +5,7 @@ import {
   Boxes,
   CheckCircle2,
   DollarSign,
+  Gift,
   Home,
   Loader2,
   Lock,
@@ -29,6 +30,7 @@ export const NAV = [
   { to: "/inventory", label: "Inventory", icon: Boxes },
   { to: "/sales", label: "Sales & Cart", icon: ShoppingCart },
   { to: "/customers", label: "Customers", icon: Users },
+  { to: "/discount-calculator", label: "Discount Calculator", icon: Gift },
   { to: "/reports", label: "Analytics", icon: BarChart3 },
   { to: "/settings", label: "Settings", icon: Settings },
 ] as const;

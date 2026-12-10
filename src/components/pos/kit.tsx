@@ -609,7 +609,6 @@ export function ThermalReceipt58({ sale, settings }: { sale: Sale; settings: Set
           <Barcode value={sale.invoiceNo} height={20} fontSize={8} margin={1} className="max-w-[44mm]" />
         </div>
         <p className="text-[7.5px] font-bold leading-tight">{settings.invoiceFooter || "Thank you! Visit again."}</p>
-        <p className="text-[7px] text-black/70">Exchange within 7 days with bill</p>
       </div>
     </div>
   );
@@ -710,7 +709,6 @@ export function ThermalReceipt80({ sale, settings }: { sale: Sale; settings: Set
           <Barcode value={sale.invoiceNo} height={28} className="max-w-[200px]" />
         </div>
         <p className="text-[9px] font-bold">{settings.invoiceFooter || "Thank you for your visit!"}</p>
-        <p className="text-[8px] text-black/70">Exchange within 7 days with bill</p>
       </div>
     </div>
   );

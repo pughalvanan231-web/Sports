@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CustomersRouteImport } from './routes/customers'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DiscountCalculatorRouteImport } from './routes/discount-calculator'
 import { Route as InventoryRouteImport } from './routes/inventory'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SalesRouteImport } from './routes/sales'
@@ -30,6 +31,11 @@ const CustomersRoute = CustomersRouteImport.update({
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiscountCalculatorRoute = DiscountCalculatorRouteImport.update({
+  id: '/discount-calculator',
+  path: '/discount-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InventoryRoute = InventoryRouteImport.update({
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/customers': typeof CustomersRoute
   '/dashboard': typeof DashboardRoute
+  '/discount-calculator': typeof DiscountCalculatorRoute
   '/inventory': typeof InventoryRoute
   '/reports': typeof ReportsRoute
   '/sales': typeof SalesRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/customers': typeof CustomersRoute
   '/dashboard': typeof DashboardRoute
+  '/discount-calculator': typeof DiscountCalculatorRoute
   '/inventory': typeof InventoryRoute
   '/reports': typeof ReportsRoute
   '/sales': typeof SalesRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/customers': typeof CustomersRoute
   '/dashboard': typeof DashboardRoute
+  '/discount-calculator': typeof DiscountCalculatorRoute
   '/inventory': typeof InventoryRoute
   '/reports': typeof ReportsRoute
   '/sales': typeof SalesRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/customers'
     | '/dashboard'
+    | '/discount-calculator'
     | '/inventory'
     | '/reports'
     | '/sales'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/customers'
     | '/dashboard'
+    | '/discount-calculator'
     | '/inventory'
     | '/reports'
     | '/sales'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/customers'
     | '/dashboard'
+    | '/discount-calculator'
     | '/inventory'
     | '/reports'
     | '/sales'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CustomersRoute: typeof CustomersRoute
   DashboardRoute: typeof DashboardRoute
+  DiscountCalculatorRoute: typeof DiscountCalculatorRoute
   InventoryRoute: typeof InventoryRoute
   ReportsRoute: typeof ReportsRoute
   SalesRoute: typeof SalesRoute
@@ -142,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/discount-calculator': {
+      id: '/discount-calculator'
+      path: '/discount-calculator'
+      fullPath: '/discount-calculator'
+      preLoaderRoute: typeof DiscountCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/inventory': {
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CustomersRoute: CustomersRoute,
   DashboardRoute: DashboardRoute,
+  DiscountCalculatorRoute: DiscountCalculatorRoute,
   InventoryRoute: InventoryRoute,
   ReportsRoute: ReportsRoute,
   SalesRoute: SalesRoute,

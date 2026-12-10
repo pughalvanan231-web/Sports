@@ -1,6 +1,6 @@
 {
   "settings": {
-    "shopName": "Nexus Sports",
+    "shopName": "iniksha sports",
     "address": "12 MG Road, Bengaluru, Karnataka 560001",
     "phone": "080-4000-1234",
     "email": "contact@nexussports.in",
@@ -12,8 +12,53 @@
     "taxInclusive": true,
     "theme": "light"
   },
-  "products": [],
+  "products": [
+    {
+      "id": "rqhzd1ll",
+      "sku": "896399947886",
+      "tax": 0,
+      "cost": 2500,
+      "name": "bat",
+      "price": 3000,
+      "stock": 9,
+      "active": false,
+      "barcode": "896399947886",
+      "category": "Cricket",
+      "lowStock": 2
+    },
+    {
+      "id": "1rj6dr2v",
+      "sku": "890819602044",
+      "tax": 0,
+      "cost": 2000,
+      "name": "bat",
+      "price": 10000,
+      "stock": 9,
+      "active": false,
+      "barcode": "890819602044",
+      "category": "Cricket",
+      "lowStock": 2
+    }
+  ],
   "customers": [],
   "sales": [],
-  "movements": []
+  "movements": [
+    {
+      "id": "yqqzg0ep",
+      "qty": -1,
+      "date": "2026-12-10T15:16:20.833Z",
+      "reason": "Sale NX-1001",
+      "productId": "rqhzd1ll"
+    },
+    {
+      "id": "wdcviffv",
+      "qty": -1,
+      "date": "2026-12-10T15:47:53.628Z",
+      "reason": "Sale NX-1001",
+      "productId": "1rj6dr2v"
+    }
+  ],
+  "redeemedRewards": {
+    "7867050320": 100
+  }
 }
