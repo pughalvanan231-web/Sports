@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import JsBarcode from "jsbarcode";
+import { toast } from "sonner";
+import { PrinterStatusModal } from "./PrinterStatusModal";
+import { PrinterManager, usePrinterStatus } from "@/lib/printer/manager";
 import {
   CheckCircle2,
   FileText,
@@ -802,6 +805,7 @@ export function InvoiceModal({
   onNewBill?: () => void;
 }) {
   const [format, setFormat] = useState<"58mm" | "80mm" | "A4">(settings.paperSize || "58mm");
+  const printerStatus = usePrinterStatus();
 
   useEffect(() => {
     if (settings.paperSize) {
@@ -906,8 +910,29 @@ export function InvoiceModal({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <PrinterStatusModal onPaperSizeChange={(s) => setFormat(s)} />
             <Button
-              onClick={() => printContent(<Receipt sale={sale} settings={settings} size={format} />, format)}
+              disabled={printerStatus.isBusy}
+              onClick={async () => {
+                if (
+                  format === "80mm" &&
+                  printerStatus.selectedPrinter &&
+                  printerStatus.selectedPrinter.paperWidth !== "80mm"
+                ) {
+                  toast.error("80mm requires an 80mm printer. POSIFLOW PSF58H supports 58mm only.");
+                  return;
+                }
+                const isDirectConnected =
+                  printerStatus.state === "Connected" || printerStatus.state === "Print completed";
+                if (format !== "A4" && isDirectConnected) {
+                  PrinterManager.setPrintingMode("receipt");
+                  const res = await PrinterManager.printReceipt(sale, settings);
+                  if (res.ok) toast.success(res.message);
+                  else toast.error(res.message);
+                  return;
+                }
+                printContent(<Receipt sale={sale} settings={settings} size={format} />, format);
+              }}
               className="gap-2 text-xs font-bold h-10 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/25"
             >
               <Printer className="size-4" />

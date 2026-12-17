@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Barcode, EmptyState, PageHeader, Panel, StatCard, StockBadge, printLabels } from "@/components/pos/kit";
+import { PrinterStatusModal } from "@/components/pos/PrinterStatusModal";
+import { PrinterManager, usePrinterStatus } from "@/lib/printer/manager";
 import { DEFAULT_SPORTS_CATEGORIES, formatCurrency, genBarcode, stockStatus, uid, update, useDB, type Product } from "@/lib/store";
 
 export const Route = createFileRoute("/inventory")({
@@ -251,6 +253,7 @@ function LabelDialog({ product, onClose }: { product: Product | null; onClose: (
   const [n, setN] = useState(1);
   const [mode, setMode] = useState<"sticker" | "roll">("sticker");
   const settings = useDB((d) => d.settings);
+  const printerStatus = usePrinterStatus();
 
   return (
     <Dialog open={!!product} onOpenChange={(o) => !o && onClose()}>
@@ -346,10 +349,24 @@ function LabelDialog({ product, onClose }: { product: Product | null; onClose: (
           />
         </div>
 
-        <DialogFooter className="pt-2">
+        <DialogFooter className="pt-2 flex-col sm:flex-row gap-2">
+          <PrinterStatusModal />
           <Button
+            disabled={printerStatus.isBusy}
             className="h-11 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md shadow-blue-500/20 gap-2"
-            onClick={() => product && printLabels(product, n, settings.shopName, mode)}
+            onClick={async () => {
+              if (!product) return;
+              const isDirectConnected =
+                printerStatus.state === "Connected" || printerStatus.state === "Print completed";
+              if (isDirectConnected) {
+                PrinterManager.setPrintingMode("label");
+                const res = await PrinterManager.printBarcodeLabel(product, n);
+                if (res.ok) toast.success(res.message);
+                else toast.error(res.message);
+                return;
+              }
+              printLabels(product, n, settings.shopName, mode);
+            }}
           >
             <Printer className="size-4" />
             Print on 2-inch Printer ({n} {n === 1 ? "Label" : "Labels"})
