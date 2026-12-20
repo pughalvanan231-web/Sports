@@ -528,27 +528,27 @@ export function ThermalReceipt58({ sale, settings }: { sale: Sale; settings: Set
   const sgst = sale.tax / 2;
 
   return (
-    <div className="thermal-receipt receipt-58 mx-auto w-[48mm] max-w-[48mm] bg-white text-black p-1 font-mono text-[9px] leading-tight print:mx-auto">
+    <div className="thermal-receipt receipt-58 mx-auto w-[54mm] max-w-[54mm] bg-white text-black p-0.5 font-mono text-[11px] leading-snug print:mx-auto">
       {/* Store Header */}
-      <div className="text-center pb-1 border-b border-black">
-        <h2 className="text-[11px] font-black uppercase tracking-tight leading-tight">{settings.shopName}</h2>
-        <p className="text-[7.5px] leading-tight mt-0.5">{settings.address}</p>
-        <p className="text-[8px] font-semibold">Ph: {settings.phone}</p>
-        <p className="text-[8px] font-bold">GSTIN: {settings.gstin}</p>
+      <div className="text-center pb-1.5 border-b border-black">
+        <h2 className="text-[14px] font-black uppercase tracking-tight leading-tight">{settings.shopName}</h2>
+        <p className="text-[10px] leading-tight mt-0.5">{settings.address}</p>
+        <p className="text-[10px] font-semibold">Ph: {settings.phone}</p>
+        <p className="text-[10px] font-bold">GSTIN: {settings.gstin}</p>
       </div>
 
       {/* Invoice Meta */}
-      <div className="py-1 border-b border-dashed border-black space-y-0.5 text-[8px]">
+      <div className="py-1 border-b border-dashed border-black space-y-0.5 text-[10px]">
         <div className="flex justify-between font-bold">
           <span>INV: {sale.invoiceNo}</span>
           <span className="uppercase">{sale.payment}</span>
         </div>
-        <div className="flex justify-between text-black/80 text-[7.5px]">
+        <div className="flex justify-between text-black/80 text-[9.5px]">
           <span>{new Date(sale.date).toLocaleDateString("en-IN")}</span>
           <span>{new Date(sale.date).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}</span>
         </div>
         {sale.customerName && (
-          <div className="truncate pt-0.5 text-[7.5px]">
+          <div className="truncate pt-0.5 text-[10px]">
             <span className="text-black/70">Cust: </span>
             <span className="font-bold">{sale.customerName}</span>
           </div>
@@ -556,7 +556,7 @@ export function ThermalReceipt58({ sale, settings }: { sale: Sale; settings: Set
       </div>
 
       {/* Item List Header */}
-      <div className="flex justify-between text-[7.5px] font-black uppercase border-b border-black py-0.5">
+      <div className="flex justify-between text-[10px] font-black uppercase border-b border-black py-0.5">
         <span>ITEM</span>
         <span>QTY &nbsp; TOTAL</span>
       </div>
@@ -565,19 +565,19 @@ export function ThermalReceipt58({ sale, settings }: { sale: Sale; settings: Set
       <div className="divide-y divide-dashed divide-black/30 py-0.5">
         {sale.items.map((item) => (
           <div key={item.productId} className="py-1">
-            <div className="font-bold leading-tight break-words text-[8.5px]">{item.name}</div>
-            <div className="flex justify-between items-baseline text-[8px] mt-0.5">
+            <div className="font-bold leading-tight break-words text-[11px]">{item.name}</div>
+            <div className="flex justify-between items-baseline text-[10.5px] mt-0.5">
               <span className="text-black/80">
                 {item.qty} x {formatCurrency(item.price)}
               </span>
-              <span className="font-bold text-[8.5px]">{formatCurrency(item.price * item.qty)}</span>
+              <span className="font-bold text-[11px]">{formatCurrency(item.price * item.qty)}</span>
             </div>
           </div>
         ))}
       </div>
 
       {/* Financials Breakdown */}
-      <div className="border-t border-black pt-1 space-y-0.5 text-[8px]">
+      <div className="border-t border-black pt-1 space-y-0.5 text-[10.5px]">
         <div className="flex justify-between">
           <span>Subtotal:</span>
           <span>{formatCurrency(sale.subtotal)}</span>
@@ -588,19 +588,19 @@ export function ThermalReceipt58({ sale, settings }: { sale: Sale; settings: Set
             <span>-{formatCurrency(sale.discount)}</span>
           </div>
         )}
-        <div className="flex justify-between text-[7.5px] text-black/80">
+        <div className="flex justify-between text-[10px] text-black/80">
           <span>CGST ({halfTax}%):</span>
           <span>{formatCurrency(cgst)}</span>
         </div>
-        <div className="flex justify-between text-[7.5px] text-black/80">
+        <div className="flex justify-between text-[10px] text-black/80">
           <span>SGST ({halfTax}%):</span>
           <span>{formatCurrency(sgst)}</span>
         </div>
-        <div className="flex justify-between border-y-2 border-black py-0.5 text-[10.5px] font-black my-1">
+        <div className="flex justify-between border-y-2 border-black py-1 text-[13px] font-black my-1">
           <span>NET TOTAL:</span>
           <span>{formatCurrency(sale.total)}</span>
         </div>
-        <div className="flex justify-between font-bold text-[8px]">
+        <div className="flex justify-between font-bold text-[10.5px]">
           <span>PAID VIA:</span>
           <span className="uppercase">{sale.payment}</span>
         </div>
@@ -609,9 +609,9 @@ export function ThermalReceipt58({ sale, settings }: { sale: Sale; settings: Set
       {/* Barcode & Footer */}
       <div className="mt-2 pt-1 border-t border-dashed border-black text-center space-y-1">
         <div className="flex justify-center overflow-hidden">
-          <Barcode value={sale.invoiceNo} height={20} fontSize={8} margin={1} className="max-w-[44mm]" />
+          <Barcode value={sale.invoiceNo} height={24} fontSize={10} margin={1} className="max-w-[44mm]" />
         </div>
-        <p className="text-[7.5px] font-bold leading-tight">{settings.invoiceFooter || "Thank you! Visit again."}</p>
+        <p className="text-[10px] font-bold leading-tight">{settings.invoiceFooter || "Thank you! Visit again."}</p>
       </div>
     </div>
   );
