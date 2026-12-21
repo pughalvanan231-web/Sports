@@ -276,7 +276,7 @@ function LabelDialog({ product, onClose }: { product: Product | null; onClose: (
                 : "text-slate-500 hover:text-slate-900 dark:hover:text-slate-200"
             }`}
           >
-            2" Sticker (48×22mm)
+            2" Sticker (25×48mm)
           </button>
           <button
             type="button"
@@ -298,7 +298,7 @@ function LabelDialog({ product, onClose }: { product: Product | null; onClose: (
                 {mode === "sticker" ? "Sticker Preview" : "Roll Receipt Preview"}
               </span>
               <span className="text-[10px] font-mono text-slate-400 bg-white dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">
-                {mode === "sticker" ? "48 × 22 mm" : "48mm / 2-inch"}
+                {mode === "sticker" ? "25 × 48 mm" : "48mm / 2-inch"}
               </span>
             </div>
 

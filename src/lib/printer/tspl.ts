@@ -18,7 +18,7 @@ export function buildTsplLabel(product: Product, copies = 1): Uint8Array {
   const price = `Rs.${product.price.toFixed(0)}`;
 
   const lines = [
-    "SIZE 48 mm, 22 mm",
+    "SIZE 25 mm, 48 mm",
     "GAP 2 mm, 0 mm",
     "DIRECTION 1",
     "CLS",
