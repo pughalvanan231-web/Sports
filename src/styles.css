@@ -238,7 +238,7 @@
     box-sizing: border-box !important;
   }
 
-  /* Single 25mm x 48mm Barcode Label Sticker */
+  /* Single 48mm x 22mm Barcode Label Sticker (fits 48x25mm / 50x25mm physical sticker) */
   .label-print-sheet {
     margin: 0 !important;
     padding: 0 !important;
@@ -247,10 +247,10 @@
   }
 
   .single-label-sticker {
-    width: 25mm !important;
-    height: 48mm !important;
-    max-width: 25mm !important;
-    max-height: 48mm !important;
+    width: 48mm !important;
+    height: 22mm !important;
+    max-width: 48mm !important;
+    max-height: 22mm !important;
     margin: 0 auto !important;
     padding: 1mm 1.5mm !important;
     box-sizing: border-box !important;
@@ -306,8 +306,8 @@
 
 /* Screen Preview Styling for Single Thermal Barcode Labels */
 .single-label-sticker {
-  width: 25mm;
-  height: 48mm;
+  width: 48mm;
+  height: 22mm;
   max-width: 50mm;
   max-height: 30mm;
   box-sizing: border-box;
