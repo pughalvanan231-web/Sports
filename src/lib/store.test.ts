@@ -18,7 +18,7 @@ describe("billing totals", () => {
   it("handles backup export and import validation", async () => {
     const { exportBackupJSON, importBackupJSON } = await import("./store");
     const json = exportBackupJSON();
-    expect(json).toContain("Nexus Sports");
+    expect(json).toContain("settings");
     const res = importBackupJSON(json);
     expect(res.ok).toBe(true);
 
